@@ -1,5 +1,9 @@
 # skills-ladder
 
+[![CI](https://github.com/Wolfe-Jam/skills-ladder/actions/workflows/ci.yml/badge.svg)](https://github.com/Wolfe-Jam/skills-ladder/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/skills-ladder?color=cb3837)](https://www.npmjs.com/package/skills-ladder)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Glue a skill's facts into the skill, then check they're there.
 
 ⭐ [Star it on GitHub](https://github.com/Wolfe-Jam/skills-ladder): bookmarks it for you, helps other devs find it too.
@@ -165,6 +169,23 @@ In CI:
 
 ```bash
 npx skills-ladder skills --fail-under BETTER
+```
+
+As a GitHub Actions workflow (pin the version you tested):
+
+```yaml
+# .github/workflows/skills.yml
+name: skills
+on: [pull_request]
+jobs:
+  ladder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx skills-ladder@0.2.1 skills --fail-under BETTER
 ```
 
 ## Rate a public repo
